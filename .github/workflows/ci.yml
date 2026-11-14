@@ -1,0 +1,40 @@
+name: CI
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: '0 6 * * 1'
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm test
+
+  # Runs the action against this repo's own docs. Should pass.
+  self-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
+        with:
+          paths: README.md
+
+  # Runs the action against a known-bad fixture. Should find it and fail.
+  catches-bad-link:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
+        id: scan
+        continue-on-error: true
+        with:
+          paths: test/fixtures
+      - name: Expect one malicious link and a failed step
+        run: |
+          test "${{ steps.scan.outputs.malicious }}" -ge 1
+          test "${{ steps.scan.outcome }}" = "failure"

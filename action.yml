@@ -1,0 +1,50 @@
+name: 'Scanify Link Check'
+description: 'Scan the links in your README and docs for malware and phishing, and fail the build when one turns bad.'
+author: 'techkar1m'
+branding:
+  icon: 'shield'
+  color: 'green'
+
+inputs:
+  paths:
+    description: 'Files or folders to scan, separated by spaces, commas or new lines.'
+    default: '.'
+  extensions:
+    description: 'File extensions to read.'
+    default: 'md,mdx,markdown,txt,rst,adoc,html,htm'
+  ignore:
+    description: 'Extra folder names to skip. node_modules, .git, vendor, dist, build and similar are always skipped.'
+    default: ''
+  skip-hosts:
+    description: 'Hosts to leave out, for example "github.com shields.io". Subdomains are skipped too.'
+    default: ''
+  fail-on:
+    description: 'When to fail the step: "malicious" (default), "suspicious" (also fails on suspicious links) or "never" (report only).'
+    default: 'malicious'
+  fail-on-error:
+    description: 'Fail the step when Scanify cannot be reached. Off by default, so an outage never blocks your build.'
+    default: 'false'
+  max-links:
+    description: 'Maximum number of unique links to check in one run.'
+    default: '500'
+  scanify-url:
+    description: 'Scanify base URL. Leave as is.'
+    default: 'https://scanify.to'
+
+outputs:
+  checked:
+    description: 'Number of unique links checked.'
+  malicious:
+    description: 'Number of links rated Malicious.'
+  suspicious:
+    description: 'Number of links rated Suspicious.'
+  safe:
+    description: 'Number of links rated Safe.'
+  unrated:
+    description: 'Number of links with no verdict.'
+  errors:
+    description: 'Number of links that could not be checked.'
+
+runs:
+  using: 'node24'
+  main: 'src/index.js'

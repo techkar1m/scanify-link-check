@@ -1,0 +1,9 @@
+{
+  "name": "scanify-link-check",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GitHub Action that scans the links in your README and docs for malware and phishing.",
+  "license": "MIT",
+  "scripts": { "test": "node --test test/*.test.js" },
+  "engines": { "node": ">=20" }
+}
