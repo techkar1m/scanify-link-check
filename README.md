@@ -112,6 +112,10 @@ The basic verdict comes from domain age, TLS, redirects, lookalike detection and
 npm test
 ```
 
+## Author
+
+Built and maintained by [Karim Al Anani](https://scanify.to/about), founder of [Scanify](https://scanify.to).
+
 ## License
 
 MIT. Built by the maker of [Scanify](https://scanify.to).
